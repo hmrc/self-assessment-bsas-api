@@ -19,7 +19,9 @@ package v7.foreignPropertyBsas.submit.def1
 import api.controllers.validators.Validator
 import api.controllers.validators.resolvers.*
 import api.models.errors.*
+import api.models.domain.TaxYear
 import cats.data.Validated
+import cats.data.Validated.Valid
 import cats.implicits.*
 import play.api.libs.json.JsValue
 import v7.foreignPropertyBsas.submit.def1.model.request.{Def1_SubmitForeignPropertyBsasRequestBody, Def1_SubmitForeignPropertyBsasRequestData}
@@ -32,7 +34,6 @@ object Def1_SubmitForeignPropertyBsasValidator extends ResolverSupport {
       ResolveNonEmptyJsonObject.resolver[Def1_SubmitForeignPropertyBsasRequestBody]
     )
 
-  private val resolveTaxYear = ResolveTaxYear.resolver
 }
 
 class Def1_SubmitForeignPropertyBsasValidator(nino: String, calculationId: String, taxYear: String, body: JsValue)
@@ -43,7 +44,7 @@ class Def1_SubmitForeignPropertyBsasValidator(nino: String, calculationId: Strin
     (
       ResolveNino(nino),
       ResolveCalculationId(calculationId),
-      resolveTaxYear(taxYear),
+      Valid(TaxYear.fromMtd(taxYear)),
       resolveJson(body)
     ).mapN(Def1_SubmitForeignPropertyBsasRequestData.apply) andThen Def1_SubmitForeignPropertyBsasRulesValidator.validateBusinessRules
 

@@ -17,27 +17,23 @@
 package v7.foreignPropertyBsas.retrieve.def2
 
 import api.controllers.validators.Validator
-import api.controllers.validators.resolvers.{ResolveCalculationId, ResolveNino, ResolveTaxYear, ResolverSupport}
+import api.controllers.validators.resolvers.{ResolveCalculationId, ResolveNino}
 import api.models.errors.MtdError
+import api.models.domain.TaxYear
 import cats.data.Validated
 import cats.data.Validated.*
 import cats.implicits.*
 import v7.foreignPropertyBsas.retrieve.def2.model.request.Def2_RetrieveForeignPropertyBsasRequestData
 import v7.foreignPropertyBsas.retrieve.model.request.RetrieveForeignPropertyBsasRequestData
 
-object Def2_RetrieveForeignPropertyBsasValidator extends ResolverSupport {
-  private val resolveTaxYear = ResolveTaxYear.resolver
-}
-
 class Def2_RetrieveForeignPropertyBsasValidator(nino: String, calculationId: String, taxYear: String)
     extends Validator[RetrieveForeignPropertyBsasRequestData] {
-  import Def2_RetrieveForeignPropertyBsasValidator.*
 
   def validate: Validated[Seq[MtdError], RetrieveForeignPropertyBsasRequestData] =
     (
       ResolveNino(nino),
       ResolveCalculationId(calculationId),
-      resolveTaxYear(taxYear)
+      Valid(TaxYear.fromMtd(taxYear))
     ).mapN(Def2_RetrieveForeignPropertyBsasRequestData.apply)
 
 }

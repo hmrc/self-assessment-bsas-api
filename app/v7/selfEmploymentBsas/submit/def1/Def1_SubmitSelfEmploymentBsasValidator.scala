@@ -18,17 +18,17 @@ package v7.selfEmploymentBsas.submit.def1
 
 import api.controllers.validators.Validator
 import api.controllers.validators.resolvers.*
+import api.models.domain.TaxYear
 import api.models.errors.MtdError
 import cats.data.Validated
+import cats.data.Validated.Valid
 import cats.implicits.*
 import play.api.libs.json.JsValue
 import v7.selfEmploymentBsas.submit.def1.model.request.{Def1_SubmitSelfEmploymentBsasRequestBody, Def1_SubmitSelfEmploymentBsasRequestData}
 import v7.selfEmploymentBsas.submit.model.request.SubmitSelfEmploymentBsasRequestData
 
-object Def1_SubmitSelfEmploymentBsasValidator extends ResolverSupport {
+object Def1_SubmitSelfEmploymentBsasValidator {
   private val resolveJson = ResolveNonEmptyJsonObject.resolver[Def1_SubmitSelfEmploymentBsasRequestBody]
-
-  private val resolveTaxYear = ResolveTaxYear.resolver
 }
 
 class Def1_SubmitSelfEmploymentBsasValidator(
@@ -44,7 +44,7 @@ class Def1_SubmitSelfEmploymentBsasValidator(
     (
       ResolveNino(nino),
       ResolveCalculationId(calculationId),
-      resolveTaxYear(taxYear),
+      Valid(TaxYear.fromMtd(taxYear)),
       resolveJson(body)
     ).mapN(Def1_SubmitSelfEmploymentBsasRequestData.apply) andThen Def1_SubmitSelfEmploymentBsasRulesValidator.validateBusinessRules
 

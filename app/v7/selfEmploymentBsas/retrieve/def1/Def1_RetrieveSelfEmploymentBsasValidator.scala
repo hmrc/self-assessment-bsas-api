@@ -17,7 +17,8 @@
 package v7.selfEmploymentBsas.retrieve.def1
 
 import api.controllers.validators.Validator
-import api.controllers.validators.resolvers.{ResolveCalculationId, ResolveNino, ResolveTaxYear, ResolverSupport}
+import api.controllers.validators.resolvers.{ResolveCalculationId, ResolveNino}
+import api.models.domain.TaxYear
 import api.models.errors.MtdError
 import cats.data.Validated
 import cats.data.Validated.*
@@ -25,23 +26,17 @@ import cats.implicits.*
 import v7.selfEmploymentBsas.retrieve.def1.model.request.Def1_RetrieveSelfEmploymentBsasRequestData
 import v7.selfEmploymentBsas.retrieve.model.request.RetrieveSelfEmploymentBsasRequestData
 
-object Def1_RetrieveSelfEmploymentBsasValidator extends ResolverSupport {
-  private val resolveTaxYear = ResolveTaxYear.resolver
-}
-
 class Def1_RetrieveSelfEmploymentBsasValidator(
     nino: String,
     calculationId: String,
     taxYear: String
 ) extends Validator[RetrieveSelfEmploymentBsasRequestData] {
 
-  import Def1_RetrieveSelfEmploymentBsasValidator.*
-
   def validate: Validated[Seq[MtdError], RetrieveSelfEmploymentBsasRequestData] =
     (
       ResolveNino(nino),
       ResolveCalculationId(calculationId),
-      resolveTaxYear(taxYear)
+      Valid(TaxYear.fromMtd(taxYear))
     ).mapN(Def1_RetrieveSelfEmploymentBsasRequestData.apply)
 
 }

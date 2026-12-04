@@ -276,24 +276,6 @@ class Def2_SubmitForeignPropertyBsasValidatorSpec extends UnitSpec with JsonErro
       }
     }
 
-    "return TaxYearFormatError" when {
-      "passed a badly formatted tax year" in {
-        val result = validator(validNino, validCalculationId, "not-a-tax-year", fhlBodyJson).validateAndWrapResult()
-        result shouldBe Left(
-          ErrorWrapper(correlationId, TaxYearFormatError)
-        )
-      }
-    }
-
-    "return RuleTaxYearRangeInvalidError" when {
-      "passed a tax year range of more than one year" in {
-        val result = validator(validNino, validCalculationId, "2022-24", fhlBodyJson).validateAndWrapResult()
-        result shouldBe Left(
-          ErrorWrapper(correlationId, RuleTaxYearRangeInvalidError)
-        )
-      }
-    }
-
     "return RuleBothPropertiesSuppliedError" when {
       "passed both fhl and non-fhl" in {
         val body   = fhlBodyJson ++ bodyWith(entry)

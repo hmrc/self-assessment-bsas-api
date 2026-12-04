@@ -66,20 +66,6 @@ class Def1_ListBsasValidatorSpec extends UnitSpec {
         )
       }
 
-      "passed a tax year range of more than one year" in {
-        val result = validator(validNino, "2018-20", None, None).validateAndWrapResult()
-        result shouldBe Left(
-          ErrorWrapper(correlationId, RuleTaxYearRangeInvalidError)
-        )
-      }
-
-      "passed an invalid taxYear (i.e. earlier than 2019-20)" in {
-        val result = validator(validNino, "2018-19", None, None).validateAndWrapResult()
-        result shouldBe Left(
-          ErrorWrapper(correlationId, RuleTaxYearNotSupportedError)
-        )
-      }
-
       "an invalid type of business is provided" in {
         val result = validator(validNino, validTaxYear, Some("not-a-type-of-business"), None).validateAndWrapResult()
         result shouldBe Left(

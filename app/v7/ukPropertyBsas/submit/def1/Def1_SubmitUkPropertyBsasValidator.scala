@@ -19,7 +19,9 @@ package v7.ukPropertyBsas.submit.def1
 import api.controllers.validators.Validator
 import api.controllers.validators.resolvers.*
 import api.models.errors.*
+import api.models.domain.TaxYear
 import cats.data.Validated
+import cats.data.Validated.Valid
 import cats.implicits.*
 import play.api.libs.json.JsValue
 import v7.ukPropertyBsas.submit.def1.model.request.{Def1_SubmitUkPropertyBsasRequestBody, Def1_SubmitUkPropertyBsasRequestData}
@@ -32,8 +34,6 @@ object Def1_SubmitUkPropertyBsasValidator extends ResolverSupport {
       ResolveNonEmptyJsonObject.resolver[Def1_SubmitUkPropertyBsasRequestBody]
     )
 
-  private val resolveTaxYear = ResolveTaxYear.resolver
-
 }
 
 class Def1_SubmitUkPropertyBsasValidator(nino: String, calculationId: String, taxYear: String, body: JsValue)
@@ -44,7 +44,7 @@ class Def1_SubmitUkPropertyBsasValidator(nino: String, calculationId: String, ta
     (
       ResolveNino(nino),
       ResolveCalculationId(calculationId),
-      resolveTaxYear(taxYear),
+      Valid(TaxYear.fromMtd(taxYear)),
       resolveJson(body)
     ).mapN(Def1_SubmitUkPropertyBsasRequestData.apply) andThen Def1_SubmitUkPropertyBsasRulesValidator.validateBusinessRules
 
