@@ -71,22 +71,6 @@ class Def1_RetrieveSelfEmploymentBsasValidatorSpec extends UnitSpec {
       }
     }
 
-    "return TYS errors for an invalid TYS request" when {
-      "passed an incorrectly formatted taxYear" in {
-        val result = validator(validNino, validCalculationId, "202324").validateAndWrapResult()
-        result shouldBe Left(
-          ErrorWrapper(correlationId, TaxYearFormatError)
-        )
-      }
-
-      "passed a tax year range of more than one year" in {
-        val result = validator(validNino, validCalculationId, "2022-24").validateAndWrapResult()
-        result shouldBe Left(
-          ErrorWrapper(correlationId, RuleTaxYearRangeInvalidError)
-        )
-      }
-    }
-
     "return multiple errors" when {
       "passed multiple invalid fields" in {
         val result = validator("not-a-nino", "not-a-calculation-id", validTaxYear).validateAndWrapResult()

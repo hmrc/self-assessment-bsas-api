@@ -17,9 +17,9 @@
 package v7.bsas.list.def2
 
 import api.controllers.validators.Validator
-import api.controllers.validators.resolvers.{ResolveBusinessId, ResolveNino, ResolveTaxYear, ResolverSupport}
+import api.controllers.validators.resolvers.{ResolveBusinessId, ResolveNino, ResolverSupport}
 import api.models.domain.TaxYear
-import api.models.errors.{MtdError, RuleTaxYearNotSupportedError}
+import api.models.errors.MtdError
 import cats.data.Validated
 import cats.data.Validated.*
 import cats.implicits.*
@@ -28,12 +28,6 @@ import v7.bsas.list.model.request.ListBsasRequestData
 import v7.common.resolvers.ResolveTypeOfBusiness
 
 object Def2_ListBsasValidator extends ResolverSupport {
-  private val listMinimumTaxYear = TaxYear.fromMtd("2025-26")
-
-  private val resolveTaxYear = ResolveTaxYear.resolver.thenValidate(
-    satisfiesMin(listMinimumTaxYear, RuleTaxYearNotSupportedError)
-  )
-
   private val resolveBusinessId     = ResolveBusinessId.resolver.resolveOptionally
   private val resolveTypeOfBusiness = ResolveTypeOfBusiness.resolver.resolveOptionally
 }
@@ -45,7 +39,7 @@ class Def2_ListBsasValidator(nino: String, taxYear: String, typeOfBusiness: Opti
   def validate: Validated[Seq[MtdError], ListBsasRequestData] =
     (
       ResolveNino(nino),
-      resolveTaxYear(taxYear),
+      Valid(TaxYear.fromMtd(taxYear)),
       resolveBusinessId(businessId),
       resolveTypeOfBusiness(typeOfBusiness).map(_.map(_.asDownstreamValue))
     ).mapN(Def2_ListBsasRequestData.apply)

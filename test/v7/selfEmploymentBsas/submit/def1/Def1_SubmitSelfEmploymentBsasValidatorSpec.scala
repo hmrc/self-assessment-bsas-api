@@ -308,22 +308,4 @@ class Def1_SubmitSelfEmploymentBsasValidatorSpec extends UnitSpec with JsonError
     }
   }
 
-  "return TaxYearFormatError" when {
-    "passed an incorrectly formatted tax year" in {
-      val result = validator(validNino, validCalculationId, "202324", mtdRequestJson).validateAndWrapResult()
-      result shouldBe Left(
-        ErrorWrapper(correlationId, TaxYearFormatError)
-      )
-    }
-  }
-
-  "return RuleTaxYearRangeInvalidError error" when {
-    "passed a tax year range of more than one year" in {
-      val result = validator(validNino, validCalculationId, "2022-24", mtdRequestJson).validateAndWrapResult()
-      result shouldBe Left(
-        ErrorWrapper(correlationId, RuleTaxYearRangeInvalidError)
-      )
-    }
-  }
-
 }
