@@ -18,10 +18,10 @@ package v7.bsas.list
 
 import api.controllers.validators.resolvers.ResolveTaxYear
 import api.models.domain.TaxYear
-import api.models.errors.MtdError
+import api.models.errors.{MtdError, RuleTaxYearNotSupportedError}
 import api.schema.DownstreamReadable
 import cats.data.Validated
-import cats.data.Validated.Valid
+import cats.data.Validated.{Invalid, Valid}
 import play.api.libs.json.Reads
 import v7.bsas.list.def1.model.response.Def1_ListBsasResponse
 import v7.bsas.list.def2.model.response.Def2_ListBsasResponse
@@ -47,7 +47,9 @@ object ListBsasSchema {
     ResolveTaxYear(taxYearString) andThen schemaFor
 
   def schemaFor(taxYear: TaxYear): Validated[Seq[MtdError], ListBsasSchema] = {
-    if (taxYear <= TaxYear.fromMtd("2024-25")) {
+    if (taxYear < TaxYear.fromMtd("2019-20")) {
+      Invalid(Seq(RuleTaxYearNotSupportedError))
+    } else if (taxYear <= TaxYear.fromMtd("2024-25")) {
       Valid(Def1)
     } else {
       Valid(Def2)

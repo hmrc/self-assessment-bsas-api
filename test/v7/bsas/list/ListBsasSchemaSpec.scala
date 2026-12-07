@@ -17,7 +17,7 @@
 package v7.bsas.list
 
 import api.models.domain.{TaxYear, TaxYearPropertyCheckSupport, TaxYearTestSupport}
-import api.models.errors.{RuleTaxYearRangeInvalidError, TaxYearFormatError}
+import api.models.errors.{RuleTaxYearRangeInvalidError, TaxYearFormatError, RuleTaxYearNotSupportedError}
 import api.utils.UnitSpec
 import cats.data.Validated.{Invalid, Valid}
 import org.scalatestplus.scalacheck.ScalaCheckDrivenPropertyChecks
@@ -26,9 +26,13 @@ class ListBsasSchemaSpec extends UnitSpec with ScalaCheckDrivenPropertyChecks wi
 
   "schema lookup" when {
     "a valid tax year is present" must {
-      "use Def1 for tax years before 2025-26" in {
-        forTaxYearsBefore(TaxYear.fromMtd("2025-26")) { taxYear =>
-          ListBsasSchema.schemaFor(taxYear.asMtd) shouldBe Valid(ListBsasSchema.Def1)
+      "use Def1 for supported tax years from 2019-20 to 2024-25" in {
+        forTaxYearsInRange(
+          TaxYear.fromMtd("2019-20"),
+          TaxYear.fromMtd("2024-25")
+        ) { taxYear =>
+          ListBsasSchema.schemaFor(taxYear.asMtd) shouldBe
+            Valid(ListBsasSchema.Def1)
         }
       }
 
@@ -36,6 +40,11 @@ class ListBsasSchemaSpec extends UnitSpec with ScalaCheckDrivenPropertyChecks wi
         forTaxYearsFrom(TaxYear.fromMtd("2025-26")) { taxYear =>
           ListBsasSchema.schemaFor(taxYear.asMtd) shouldBe Valid(ListBsasSchema.Def2)
         }
+      }
+
+      "return RuleTaxYearNotSupportedError for a tax year earlier than 2019-20" in {
+        ListBsasSchema.schemaFor("2018-19") shouldBe
+          Invalid(Seq(RuleTaxYearNotSupportedError))
       }
     }
 
