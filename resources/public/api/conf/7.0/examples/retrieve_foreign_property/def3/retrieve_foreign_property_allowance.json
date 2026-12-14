@@ -48,7 +48,6 @@
       "propertyAllowance": 0.25
     },
     {{#if (enabled 'r23_cl531_docs')}}
-    "adjustedLoss": 0.12,
     "adjustedProfit": 0.12,
     "foreignTaxPaid": 0.12,
     {{/if}}
@@ -83,7 +82,6 @@
           "propertyAllowance": 0.25
         },
         {{#if (enabled 'r23_cl531_docs')}}
-        "adjustedLoss": 0.12,
         "adjustedProfit": 0.12,
         "foreignTaxPaid": 0.12,
         {{/if}}
@@ -108,7 +106,6 @@
               "other": 0.15
             },
             "netProfit": 0.03,
-            "netLoss": 0.04,
             "totalAdditions": 0.05,
             "additions": {
               "privateUseAdjustment": 0.19,
@@ -119,12 +116,10 @@
               "propertyAllowance": 0.25
             },
             {{#if (enabled 'r23_cl531_docs')}}
-            "adjustedLoss": 0.12,
             "adjustedProfit": 0.12,
             "foreignTaxPaid": 0.12,
             {{/if}}
-            "taxableProfit": 1.12,
-            "adjustedIncomeTaxLoss": 1.13
+            "taxableProfit": 1.12
           }
         ]
       }
@@ -179,7 +174,6 @@
       "propertyAllowance": 0.25
     },
     {{#if (enabled 'r23_cl531_docs')}}
-    "adjustedLoss": 0.12,
     "adjustedProfit": 0.12,
     "foreignTaxPaid": 0.12,
     {{/if}}
@@ -214,7 +208,6 @@
           "propertyAllowance": 0.25
         },
         {{#if (enabled 'r23_cl531_docs')}}
-        "adjustedLoss": 0.12,
         "adjustedProfit": 0.12,
         "foreignTaxPaid": 0.12,
         {{/if}}
@@ -239,7 +232,6 @@
               "other": 0.15
             },
             "netProfit": 0.03,
-            "netLoss": 0.04,
             "totalAdditions": 0.05,
             "additions": {
               "privateUseAdjustment": 0.19,
@@ -250,12 +242,10 @@
               "propertyAllowance": 0.25
             },
             {{#if (enabled 'r23_cl531_docs')}}
-            "adjustedLoss": 0.12,
             "adjustedProfit": 0.12,
             "foreignTaxPaid": 0.12,
             {{/if}}
-            "taxableProfit": 1.12,
-            "adjustedIncomeTaxLoss": 1.13
+            "taxableProfit": 1.12
           }
         ]
       }
