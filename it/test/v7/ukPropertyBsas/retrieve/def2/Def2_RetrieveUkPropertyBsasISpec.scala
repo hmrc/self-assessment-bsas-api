@@ -38,6 +38,7 @@ class Def2_RetrieveUkPropertyBsasISpec extends IntegrationBaseSpec {
 
         val response: WSResponse = await(request.get())
         response.status shouldBe OK
+        response.header("X-CorrelationId").nonEmpty shouldBe true
         response.header("Content-Type") shouldBe Some("application/json")
         response.json shouldBe mtdRetrieveBsasResponseJson
 
@@ -58,6 +59,7 @@ class Def2_RetrieveUkPropertyBsasISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request.get())
 
         response.status shouldBe BAD_REQUEST
+        response.header("X-CorrelationId").nonEmpty shouldBe true
         response.header("Content-Type") shouldBe Some("application/json")
         response.json shouldBe RuleTypeOfBusinessIncorrectError.asJson
       }
@@ -80,6 +82,7 @@ class Def2_RetrieveUkPropertyBsasISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request.get())
           response.status shouldBe expectedStatus
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(expectedBody)
           response.header("Content-Type") shouldBe Some("application/json")
         }
@@ -113,6 +116,7 @@ class Def2_RetrieveUkPropertyBsasISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request.get())
           response.status shouldBe expectedStatus
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(expectedBody)
           response.header("Content-Type") shouldBe Some("application/json")
         }

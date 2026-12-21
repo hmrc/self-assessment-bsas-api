@@ -105,6 +105,7 @@ class Def2_SubmitForeignPropertyBsasISpec extends IntegrationBaseSpec with JsonE
 
           val response: WSResponse = await(request().post(requestBody))
           response.status shouldBe expectedStatus
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(expectedBodyJson)
         }
       }
@@ -240,6 +241,7 @@ class Def2_SubmitForeignPropertyBsasISpec extends IntegrationBaseSpec with JsonE
 
             val response: WSResponse = await(request().post(mtdRequestValid))
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
           }
         }

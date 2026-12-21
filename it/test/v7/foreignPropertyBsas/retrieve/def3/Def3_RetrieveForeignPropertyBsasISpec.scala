@@ -43,6 +43,7 @@ class Def3_RetrieveForeignPropertyBsasISpec extends IntegrationBaseSpec {
 
         response.json shouldBe retrieveForeignPropertyBsasMtdJson
         response.status shouldBe OK
+        response.header("X-CorrelationId").nonEmpty shouldBe true
         response.header("Content-Type") shouldBe Some("application/json")
 
       }
@@ -65,6 +66,7 @@ class Def3_RetrieveForeignPropertyBsasISpec extends IntegrationBaseSpec {
 
           response.json shouldBe RuleTypeOfBusinessIncorrectError.asJson
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.header("Content-Type") shouldBe Some("application/json")
         }
     }
@@ -80,6 +82,7 @@ class Def3_RetrieveForeignPropertyBsasISpec extends IntegrationBaseSpec {
 
           response.json shouldBe Json.toJson(expectedBody)
           response.status shouldBe expectedStatus
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.header("Content-Type") shouldBe Some("application/json")
         }
 
@@ -107,6 +110,7 @@ class Def3_RetrieveForeignPropertyBsasISpec extends IntegrationBaseSpec {
 
           response.json shouldBe Json.toJson(expectedBody)
           response.status shouldBe expectedStatus
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.header("Content-Type") shouldBe Some("application/json")
         }
 

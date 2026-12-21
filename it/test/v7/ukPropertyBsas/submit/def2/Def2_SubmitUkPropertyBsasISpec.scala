@@ -60,6 +60,7 @@ class Def2_SubmitUkPropertyBsasISpec extends IntegrationBaseSpec with JsonErrorV
 
           val response: WSResponse = await(request().post(mtdRequestBodyJson))
           response.status shouldBe OK
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.header("Content-Type") shouldBe None
         }
       }
@@ -86,6 +87,7 @@ class Def2_SubmitUkPropertyBsasISpec extends IntegrationBaseSpec with JsonErrorV
 
           val response: WSResponse = await(request().post(requestBody))
           response.status shouldBe expectedStatus
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(expectedBodyJson)
         }
       }
@@ -219,6 +221,7 @@ class Def2_SubmitUkPropertyBsasISpec extends IntegrationBaseSpec with JsonErrorV
 
             val response: WSResponse = await(request().post(requestBodyJson))
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
           }
         }

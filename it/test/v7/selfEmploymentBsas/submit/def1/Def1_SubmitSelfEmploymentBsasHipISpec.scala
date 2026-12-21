@@ -109,6 +109,7 @@ class Def1_SubmitSelfEmploymentBsasHipISpec extends IntegrationBaseSpec {
 
             val response: WSResponse = await(request().post(requestBodyJson))
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
           }
         }

@@ -44,6 +44,7 @@ class Def1_RetrieveForeignPropertyBsasHipISpec extends IntegrationBaseSpec {
 
         response.json shouldBe retrieveForeignPropertyBsasMtdJson(taxYear)
         response.status shouldBe OK
+        response.header("X-CorrelationId").nonEmpty shouldBe true
         response.header("Content-Type") shouldBe Some("application/json")
 
       }
@@ -55,6 +56,7 @@ class Def1_RetrieveForeignPropertyBsasHipISpec extends IntegrationBaseSpec {
 
         response.json shouldBe retrieveForeignPropertyBsasMtdFhlJson(taxYear)
         response.status shouldBe OK
+        response.header("X-CorrelationId").nonEmpty shouldBe true
         response.header("Content-Type") shouldBe Some("application/json")
 
       }
@@ -66,6 +68,7 @@ class Def1_RetrieveForeignPropertyBsasHipISpec extends IntegrationBaseSpec {
 
         response.json shouldBe retrieveForeignPropertyBsasMtdJson(taxYear)
         response.status shouldBe OK
+        response.header("X-CorrelationId").nonEmpty shouldBe true
         response.header("Content-Type") shouldBe Some("application/json")
 
       }
@@ -88,6 +91,7 @@ class Def1_RetrieveForeignPropertyBsasHipISpec extends IntegrationBaseSpec {
 
           response.json shouldBe RuleTypeOfBusinessIncorrectError.asJson
           response.status shouldBe BAD_REQUEST
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.header("Content-Type") shouldBe Some("application/json")
         }
     }
@@ -101,6 +105,7 @@ class Def1_RetrieveForeignPropertyBsasHipISpec extends IntegrationBaseSpec {
           val response: WSResponse           = await(request.get())
           response.json shouldBe Json.toJson(expectedBody)
           response.status shouldBe expectedStatus
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.header("Content-Type") shouldBe Some("application/json")
         }
 
@@ -128,6 +133,7 @@ class Def1_RetrieveForeignPropertyBsasHipISpec extends IntegrationBaseSpec {
 
           response.json shouldBe Json.toJson(expectedBody)
           response.status shouldBe expectedStatus
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.header("Content-Type") shouldBe Some("application/json")
         }
 
