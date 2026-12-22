@@ -43,6 +43,7 @@ class Def2_RetrieveSelfEmploymentBsasISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request.get())
 
         response.status shouldBe OK
+        response.header("X-CorrelationId").nonEmpty shouldBe true
         response.header("Content-Type") shouldBe Some("application/json")
         response.json shouldBe mtdRetrieveBsasResponseJson(taxYear)
         response.header("Deprecation") shouldBe None
@@ -74,6 +75,7 @@ class Def2_RetrieveSelfEmploymentBsasISpec extends IntegrationBaseSpec {
           val response: WSResponse = await(req.get())
           withClue(s"Returned ${response.status} with body:\n${response.body}\n") {
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
           }
@@ -112,6 +114,7 @@ class Def2_RetrieveSelfEmploymentBsasISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request.get())
           response.status shouldBe expectedStatus
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(expectedBody)
           response.header("Content-Type") shouldBe Some("application/json")
         }

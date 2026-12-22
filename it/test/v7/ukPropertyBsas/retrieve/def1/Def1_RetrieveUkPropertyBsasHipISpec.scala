@@ -40,6 +40,7 @@ class Def1_RetrieveUkPropertyBsasHipISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request.get())
         response.json shouldBe mtdRetrieveBsasResponseFhlJson(taxYear)
         response.status shouldBe OK
+        response.header("X-CorrelationId").nonEmpty shouldBe true
         response.header("Content-Type") shouldBe Some("application/json")
 
       }
@@ -52,6 +53,7 @@ class Def1_RetrieveUkPropertyBsasHipISpec extends IntegrationBaseSpec {
           val response: WSResponse = await(request.get())
 
           response.status shouldBe OK
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.header("Content-Type") shouldBe Some("application/json")
           response.json shouldBe mtdRetrieveBsasResponseUkPropertyJson(taxYear)
 
@@ -66,6 +68,7 @@ class Def1_RetrieveUkPropertyBsasHipISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request.get())
 
         response.status shouldBe OK
+        response.header("X-CorrelationId").nonEmpty shouldBe true
         response.header("Content-Type") shouldBe Some("application/json")
         response.json shouldBe mtdRetrieveBsasResponseFhlJson()
       }
@@ -78,6 +81,7 @@ class Def1_RetrieveUkPropertyBsasHipISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request.get())
 
         response.status shouldBe OK
+        response.header("X-CorrelationId").nonEmpty shouldBe true
         response.header("Content-Type") shouldBe Some("application/json")
 
         response.json shouldBe mtdRetrieveBsasResponseUkPropertyJson()
@@ -98,6 +102,7 @@ class Def1_RetrieveUkPropertyBsasHipISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request.get())
 
         response.status shouldBe BAD_REQUEST
+        response.header("X-CorrelationId").nonEmpty shouldBe true
         response.header("Content-Type") shouldBe Some("application/json")
         response.json shouldBe RuleTypeOfBusinessIncorrectError.asJson
       }
@@ -120,6 +125,7 @@ class Def1_RetrieveUkPropertyBsasHipISpec extends IntegrationBaseSpec {
 
           val response: WSResponse = await(request.get())
           response.status shouldBe expectedStatus
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(expectedBody)
           response.header("Content-Type") shouldBe Some("application/json")
         }

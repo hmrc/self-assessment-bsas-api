@@ -45,6 +45,7 @@ class Def1_ListBsasHipIspec extends IntegrationBaseSpec with Def1_ListBsasFixtur
         val response: WSResponse = await(request.get())
 
         response.status shouldBe OK
+        response.header("X-CorrelationId").nonEmpty shouldBe true
         response.header("Content-Type") shouldBe Some("application/json")
         response.json shouldBe summariesJson
       }
@@ -61,6 +62,7 @@ class Def1_ListBsasHipIspec extends IntegrationBaseSpec with Def1_ListBsasFixtur
         val response: WSResponse = await(request.get())
 
         response.status shouldBe OK
+        response.header("X-CorrelationId").nonEmpty shouldBe true
         response.header("Content-Type") shouldBe Some("application/json")
         response.json shouldBe summariesForeignJson
       }
@@ -90,6 +92,7 @@ class Def1_ListBsasHipIspec extends IntegrationBaseSpec with Def1_ListBsasFixtur
 
           val response: WSResponse = await(request.get())
           response.status shouldBe expectedStatus
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(expectedBody)
           response.header("Content-Type") shouldBe Some("application/json")
         }
@@ -122,6 +125,7 @@ class Def1_ListBsasHipIspec extends IntegrationBaseSpec with Def1_ListBsasFixtur
 
           val response: WSResponse = await(request.get())
           response.status shouldBe expectedStatus
+          response.header("X-CorrelationId").nonEmpty shouldBe true
           response.json shouldBe Json.toJson(expectedBody)
           response.header("Content-Type") shouldBe Some("application/json")
         }

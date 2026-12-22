@@ -73,6 +73,7 @@ class Def1_SubmitForeignPropertyBsasHipISpec extends IntegrationBaseSpec {
 
             val response: WSResponse = await(request().post(requestBody))
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
           }
         }
@@ -117,6 +118,7 @@ class Def1_SubmitForeignPropertyBsasHipISpec extends IntegrationBaseSpec {
 
             val response: WSResponse = await(request().post(mtdRequestValid))
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
           }
         }

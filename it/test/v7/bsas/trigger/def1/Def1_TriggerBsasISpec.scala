@@ -94,6 +94,7 @@ class Def1_TriggerBsasISpec extends IntegrationBaseSpec {
 
             val response: WSResponse = await(request().post(json))
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
           }
